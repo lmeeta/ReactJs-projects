@@ -1,0 +1,13 @@
+body {
+  background-color: rgb(242, 234, 223);
+}
+h1 {
+  text-align: center;
+  margin: 2rem;
+  font-family: "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+}
+.searchInput {
+  width: 20rem;
+  margin-left: 68rem;
+  margin-bottom: 2rem;
+}

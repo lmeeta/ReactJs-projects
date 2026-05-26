@@ -4,10 +4,10 @@ import "./App.css";
 
 function App() {
   const [getUser, setGetUser] = useState([]);
-  const [showUser, setShowUser] = useState(getUser);
-  const [inputSearch, setInputSearch] = useState([]);
+  const [showUser, setShowUser] = useState([]);
+  const [inputSearch, setInputSearch] = useState("");
   const [age, setAge] = useState("desc");
-  const [gender, setGender] = useState("");
+  const [gender, setGender] = useState("all");
 
   const GetUserDetail = async () => {
     const response = await fetch("https://dummyjson.com/users");
@@ -21,49 +21,39 @@ function App() {
   };
 
   useEffect(() => {
-    if (inputSearch === "") {
-      setShowUser(getUser);
-      return;
+    let filterData = [...getUser];
+
+    if (inputSearch) {
+      filterData = filterData.filter(
+        (user) =>
+          user?.firstName?.toLowerCase().includes(inputSearch.toLowerCase()) ||
+          user?.lastName?.toLowerCase().includes(inputSearch.toLowerCase()) ||
+          user?.gender?.toLowerCase().includes(inputSearch.toLowerCase()) ||
+          user?.hair?.color?.toLowerCase().includes(inputSearch.toLowerCase()),
+      );
     }
 
-    const data = getUser.filter(
-      (user) =>
-        user?.firstName?.toLowerCase().includes(inputSearch.toLowerCase()) ||
-        user?.lastName?.toLowerCase().includes(inputSearch.toLowerCase()) ||
-        user?.gender?.toLowerCase().includes(inputSearch.toLowerCase()) ||
-        user?.hair?.color?.toLowerCase().includes(inputSearch.toLowerCase()),
-    );
+    //gender
 
-    setShowUser(data);
-  }, [inputSearch]);
+    if (gender !== "all") {
+      filterData = filterData.filter(
+        (user) => user.gender.toLowerCase() === gender,
+      );
+    }
 
-  const handleAge = (e) => {
+    //age
+
+    filterData.sort((a, b) => (age === "asc" ? a.age - b.age : b.age - a.age));
+
+    setShowUser(filterData);
+  }, [inputSearch, gender, age, getUser]);
+
+  const handleAge = () => {
     setAge((prev) => (prev === "asc" ? "desc" : "asc"));
   };
 
-  useEffect(() => {
-    let data = [];
-    if (age === "asc") {
-      data = [...getUser].sort((a, b) => a.age - b.age);
-    } else {
-      data = [...getUser].sort((a, b) => b.age - a.age);
-    }
-
-    setShowUser(data);
-  }, [age]);
-
   const handleGender = (e) => {
-    let data = [];
-
-    if (e.target.value === "all") {
-      setShowUser(getUser);
-      return;
-    } else if (e.target.value === "male") {
-      data = getUser.filter((user) => user.gender.toLowerCase() === "male");
-    } else {
-      data = getUser.filter((user) => user.gender.toLowerCase() === "female");
-    }
-    setShowUser(data);
+    setGender(e.target.value);
   };
 
   useEffect(() => {

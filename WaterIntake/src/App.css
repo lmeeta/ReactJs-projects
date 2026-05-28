@@ -1,0 +1,28 @@
+h1 {
+  margin: 3rem;
+  color: blue;
+}
+
+.basicOutliner {
+  width: 19rem;
+  border: 0.5px solid rgb(136, 196, 249);
+  padding: 0.5rem;
+  margin: 1rem;
+}
+.genderBase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.basicOutliner input {
+  margin: 0.6rem;
+}
+.basicOutliner select {
+  width: 12rem;
+  height: 1.7 rem;
+  padding: 2px;
+  margin: 0.6rem;
+}
+.genderMale {
+  margin-left: 2rem;
+}

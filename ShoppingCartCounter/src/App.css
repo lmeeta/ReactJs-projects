@@ -1,0 +1,15 @@
+.heading {
+  text-align: center;
+  margin: 2rem;
+}
+.shoppingCart {
+  display: inline-block;
+  align-items: center;
+}
+.imgSize {
+  height: 12rem;
+  width: 10rem;
+}
+.goCart {
+  margin-left: 80rem;
+}
